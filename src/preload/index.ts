@@ -18,6 +18,22 @@ contextBridge.exposeInMainWorld('electronAPI', {
       getMany: (ids: string[]) => ipcRenderer.invoke('dj:facts:getMany', ids),
       put:     (id: string, facts: unknown) => ipcRenderer.invoke('dj:facts:put', id, facts),
     },
+    // The song suggester's library database (trackDbStore.ts).
+    db: {
+      upsert: (records: unknown[]) => ipcRenderer.invoke('dj:db:upsert', records),
+      get:    (ids: string[]) => ipcRenderer.invoke('dj:db:get', ids),
+      query:  (q: unknown) => ipcRenderer.invoke('dj:db:query', q),
+      count:  () => ipcRenderer.invoke('dj:db:count'),
+    },
+    // Floor-energy readings from outside the app (floorFeed.ts).
+    floor: {
+      setFeed: (on: boolean) => ipcRenderer.invoke('dj:floor:feed', on),
+      onReading: (cb: (r: unknown) => void) => {
+        const h = (_e: unknown, r: unknown) => cb(r)
+        ipcRenderer.on('dj:floor:reading', h)
+        return () => ipcRenderer.removeListener('dj:floor:reading', h)
+      },
+    },
     // Audio files dropped from the desktop: File.path is gone in modern Electron.
     pathForFile:   (file: File) => { try { return webUtils.getPathForFile(file) } catch { return '' } },
     registerFile:  (path: string) => ipcRenderer.invoke('dj:registerFile', path),
@@ -33,6 +49,10 @@ contextBridge.exposeInMainWorld('electronAPI', {
   },
   ai: {
     chat: (msgs: unknown[]) => ipcRenderer.invoke('ai:chat', msgs),
+    // A JSON answer constrained to `schema` (Ollama structured outputs).
+    json: (msgs: unknown[], schema: unknown) => ipcRenderer.invoke('ai:json', msgs, schema),
+    // Local speech-to-text for voice commands (stt.ts).
+    transcribe: (wav: ArrayBuffer) => ipcRenderer.invoke('stt:transcribe', wav),
     settings: {
       get: () => ipcRenderer.invoke('ai:settings:get'),
       set: (s: Record<string, unknown>) => ipcRenderer.invoke('ai:settings:set', s),

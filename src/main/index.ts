@@ -14,6 +14,9 @@ import { parseSearchResults, searchUrl, type YouTubeVideo } from './youtubeSearc
 import { httpGet, withNetRetry } from './net'
 import { registerAiIpc } from './ai'
 import { registerFactsIpc, flushFacts } from './factsStore'
+import { registerTrackDbIpc, flushTrackDb } from './trackDbStore'
+import { registerSttIpc } from './stt'
+import { setFloorFeed } from './floorFeed'
 import { initAutoUpdater } from './updater'
 
 app.setName('AIHub DJ')
@@ -93,6 +96,10 @@ ipcMain.handle('dj:youtubeSearch', async (_e, query: string, limit = 20) => {
   }
 })
 
+ipcMain.handle('dj:floor:feed', (_e, on: unknown) => setFloorFeed(on === true, r => {
+  if (win && !win.isDestroyed()) win.webContents.send('dj:floor:reading', r)
+}))
+
 ipcMain.handle('app:version', () => process.env.AIHUB_DJ_VERSION || app.getVersion())
 
 app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus() } })
@@ -119,7 +126,9 @@ app.whenReady().then(() => {
   registerMediaProtocol()
   registerDjIpc()
   registerFactsIpc()
+  registerTrackDbIpc()
   registerAiIpc()
+  registerSttIpc()
   createWindow()
   initAutoUpdater((channel, payload) => {
     if (win && !win.isDestroyed()) win.webContents.send(channel, payload)
@@ -137,5 +146,5 @@ app.whenReady().then(() => {
   app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow() })
 })
 
-app.on('before-quit', flushFacts)
+app.on('before-quit', () => { flushFacts(); flushTrackDb() })
 app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit() })
