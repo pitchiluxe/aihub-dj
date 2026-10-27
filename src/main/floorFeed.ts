@@ -6,6 +6,8 @@
  *   POST http://127.0.0.1:47800/floor   {"energy": 0.72, "source": "crowd-mic"}
  *
  * Off until the DJ switches it on; loopback only; one number per request.
+ * Browsers are refused (see `fromBrowserOrRebound`): a web page open on the
+ * same machine must not be able to steer the set.
  */
 import http from 'http'
 
@@ -24,6 +26,17 @@ export function parseFloorReading(body: string): { energy: number; source: strin
   } catch { return null }
 }
 
+/**
+ * A request a web page could have made: browsers always send Origin on a
+ * cross-site POST, and a JSON Content-Type forces a preflight this server never
+ * answers. A Host other than the loopback address is DNS rebinding.
+ */
+export function fromBrowserOrRebound(h: { origin?: string; host?: string; 'content-type'?: string }): boolean {
+  if (h.origin !== undefined) return true
+  if (!/^application\/json/i.test(h['content-type'] || '')) return true
+  return h.host !== `127.0.0.1:${FLOOR_PORT}` && h.host !== `localhost:${FLOOR_PORT}`
+}
+
 export function setFloorFeed(on: boolean, send: (reading: { energy: number; source: string; at: number }) => void): Promise<{ on: boolean; port: number; error?: string }> {
   if (!on) {
     server?.close(); server = null
@@ -33,6 +46,7 @@ export function setFloorFeed(on: boolean, send: (reading: { energy: number; sour
   return new Promise(resolve => {
     const s = http.createServer((req, res) => {
       if (req.method !== 'POST' || req.url !== '/floor') { res.writeHead(404).end(); return }
+      if (fromBrowserOrRebound(req.headers)) { res.writeHead(403).end(); return }
       let body = ''
       req.on('data', c => { body += c; if (body.length > 2048) req.destroy() })
       req.on('end', () => {
