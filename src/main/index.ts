@@ -33,6 +33,14 @@ registerMediaScheme()
 const CHROME_MAJOR = process.versions.chrome.split('.')[0]
 app.userAgentFallback = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${CHROME_MAJOR}.0.0.0 Safari/537.36`
 
+// Keep renderers with no visible frame at normal process priority. Chromium
+// otherwise drops them to background priority, and that includes the hidden
+// YouTube deck players: on a busy or slower PC a deck took ~20 s to load
+// (often past its timeout) instead of ~1 s, so Automix kept skipping songs and
+// playing decks starved until YouTube dropped the stream. backgroundThrottling
+// :false only covers timers and animation, not process priority.
+app.commandLine.appendSwitch('disable-renderer-backgrounding')
+
 if (!app.requestSingleInstanceLock()) app.quit()
 
 let win: BrowserWindow | null = null
