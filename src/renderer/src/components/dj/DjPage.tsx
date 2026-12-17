@@ -53,8 +53,9 @@ import './dj-skins-real.css'
 import './dj-designs.css'
 import './dj-reference-skins.css'
 import './dj-rigs.css'
+import './dj-skins-controller.css'
 import './dj-palettes.css'
-import { DesignContext, partsFor } from './designs'
+import { DesignContext, kitFor, partsFor } from './designs'
 import { RIGS, RigContext, rigFor } from './rigs'
 import { withDeckCover } from './coverLookup'
 import { SuggestionEngine } from './suggest/suggestEngine'
@@ -139,6 +140,27 @@ export const DJ_LOOKS: { id: string; name: string; preview: string }[] = [
   { id: 'mahogany', name: 'Mahogany Console', preview: 'repeating-linear-gradient(91deg, #4a1b12 0 3px, #5a2219 3px 7px)' },
   { id: 'ocean', name: 'Ocean Anodized', preview: 'linear-gradient(90deg, #2dd4bf 0 8%, #0e4c55 8% 92%, #fb7185 92%)' },
   { id: 'obsidian', name: 'Obsidian Glass', preview: 'linear-gradient(115deg, #0a0b0d 0 40%, #2a2b30 44%, #0a0b0d 48%)' },
+  // Controller collection — each a different build, arrangement and body (designs.ts KITS, dj-skins-controller.css).
+  { id: 'onyx-booth', name: 'Onyx Booth', preview: 'radial-gradient(circle at 22% 50%, #38bdf8 0 9%, #111 10% 26%, transparent 27%), radial-gradient(circle at 78% 50%, #f59e0b 0 9%, #111 10% 26%, transparent 27%), linear-gradient(#17181b, #0b0c0e)' },
+  { id: 'white-booth', name: 'White Booth', preview: 'radial-gradient(circle at 22% 50%, #ef4444 0 8%, #e5e7eb 9% 26%, transparent 27%), radial-gradient(circle at 78% 50%, #3b82f6 0 8%, #e5e7eb 9% 26%, transparent 27%), linear-gradient(#ffffff, #d1d5db)' },
+  { id: 'rgb-performance', name: 'RGB Performance', preview: 'linear-gradient(90deg, #ef4444, #f59e0b, #22c55e, #06b6d4, #8b5cf6) bottom / 100% 25% no-repeat, linear-gradient(#141518, #0a0a0c)' },
+  { id: 'stealth-matte', name: 'Stealth Matte', preview: 'linear-gradient(90deg, #dc2626 0 6%, #151515 6% 94%, #dc2626 94%)' },
+  { id: 'touch-glass', name: 'Touch Glass', preview: 'linear-gradient(120deg, #0b1a33 0 45%, #3b5a8a 50%, #0b1a33 55%)' },
+  { id: 'aurora-touch', name: 'Aurora', preview: 'linear-gradient(120deg, #0b1d2a, #10433d 45%, #3b1563)' },
+  { id: 'scratch-pro', name: 'Scratch Pro', preview: 'radial-gradient(circle at 26% 50%, #ef4444 0 7%, #0b0b0c 8% 22%, transparent 23%), radial-gradient(circle at 74% 50%, #f5f5f5 0 7%, #0b0b0c 8% 22%, transparent 23%), linear-gradient(#c7ccd3, #8b929b)' },
+  { id: 'vinyl-lounge', name: 'Vinyl Lounge', preview: 'linear-gradient(90deg, #c9a24a 0 6%, #4a1414 6% 94%, #c9a24a 94%)' },
+  { id: 'rack-studio', name: 'Rack Studio', preview: 'linear-gradient(90deg, #b8bec6 0 10%, #2a2d33 10% 90%, #b8bec6 90%), repeating-linear-gradient(#000 0 2px, transparent 2px 12px)' },
+  { id: 'broadcast', name: 'Broadcast Desk', preview: 'linear-gradient(90deg, #9aa1aa 0 10%, #d9d6cf 10% 90%, #9aa1aa 90%)' },
+  { id: 'festival-main', name: 'Festival Main', preview: 'repeating-linear-gradient(45deg, #facc15 0 6px, #111 6px 12px) top / 100% 28% no-repeat, linear-gradient(#141414, #0a0a0a)' },
+  { id: 'synthwave', name: 'Synthwave', preview: 'repeating-linear-gradient(90deg, rgba(240,171,252,0.6) 0 1px, transparent 1px 10px), linear-gradient(#1a0b2e, #3b0f4f)' },
+  { id: 'brushed-steel', name: 'Brushed Steel', preview: 'repeating-linear-gradient(90deg, #d7dbe0 0 1px, #aeb4bb 1px 3px)' },
+  { id: 'carbon-race', name: 'Carbon Race', preview: 'linear-gradient(90deg, transparent 44%, #ef4444 44% 47%, transparent 47% 53%, #ef4444 53% 56%, transparent 56%), repeating-linear-gradient(45deg, #1c1c1f 0 3px, #2b2c30 3px 6px)' },
+  { id: 'midnight-studio', name: 'Midnight Studio', preview: 'linear-gradient(90deg, #fbbf24 0 5%, #0f1a33 5% 95%, #fbbf24 95%)' },
+  { id: 'ivory-vintage', name: 'Ivory Vintage', preview: 'linear-gradient(90deg, #c0c4ca 0 8%, #f1e8d4 8% 92%, #c0c4ca 92%)' },
+  { id: 'copper-forge', name: 'Copper Forge', preview: 'linear-gradient(135deg, #1c1917, #2a2420) padding-box, linear-gradient(135deg, #e0915a, #8a4a24) border-box' },
+  { id: 'neon-tokyo', name: 'Neon Tokyo', preview: 'linear-gradient(#08080c, #08080c) padding-box, linear-gradient(90deg, #ff2d95, #00e5ff) border-box' },
+  { id: 'sapphire-pro', name: 'Sapphire Pro', preview: 'repeating-linear-gradient(90deg, #1e3a8a 0 2px, #1d4ed8 2px 4px)' },
+  { id: 'flight-case', name: 'Flight Case', preview: 'radial-gradient(circle at 6% 12%, #e5e7eb 0 7%, transparent 8%), radial-gradient(circle at 94% 88%, #e5e7eb 0 7%, transparent 8%), linear-gradient(90deg, #a3a9b1 0 8%, #1b1b1d 8% 92%, #a3a9b1 92%)' },
 ]
 const REFERENCE_LOOKS = new Set(Object.keys(RIGS))
 const LOOK_KEY = 'aihub-dj-look'
@@ -459,7 +481,7 @@ function Console({ engine }: { engine: DjEngine }) {
     {/* Not rendered while the stage covers it: its turntables, waveforms and meters
         redrew 30x a second out of sight and held YouTube video to <10 fps (23 fps
         without them, measured 2026-10-13). The music plays on — audio is not drawn. */}
-    <div className="aihub-dj" data-dj-reference={REFERENCE_LOOKS.has(look) ? '1' : undefined} data-dj-rig={rigFor(look)?.platter} data-dj-theme={theme} data-dj-look={look} data-dj-layout={layout} data-dj-dark={themeInfo?.dark ? '1' : '0'}
+    <div className="aihub-dj" data-dj-reference={REFERENCE_LOOKS.has(look) ? '1' : undefined} data-dj-rig={rigFor(look)?.platter} data-dj-theme={theme} data-dj-look={look} data-dj-arrange={kitFor(look)?.arrange} data-dj-body={kitFor(look)?.body} data-dj-btn={kitFor(look)?.buttons} data-dj-pads={kitFor(look)?.pads} data-dj-layout={layout} data-dj-dark={themeInfo?.dark ? '1' : '0'}
       data-dj-covered={stageView === 'stage' ? '1' : undefined}
       data-dj-light-bg={themeInfo?.lightBg ? '1' : '0'} ref={fit.ref} style={fit.style}>
       <TopBar engine={engine} mixer={mixer} setLog={setLog} say={say} theme={theme} setTheme={setTheme} look={look} setLook={setLook}
@@ -800,7 +822,7 @@ function TopBar({ engine, mixer, setLog, say, theme, setTheme, look, setLook, la
             <div className="dj-look-row">
               {DJ_LOOKS.map(l => (
                 <button type="button" key={l.id} className={look === l.id ? 'on' : ''} onClick={() => setLook(l.id)} title={`${l.name} look`}>
-                  <span className="dj-look-ico" style={{ background: l.preview, border: l.id === 'club' ? '2px solid transparent' : '1px solid rgba(255,255,255,0.2)' }} />{l.name}
+                  <span className="dj-look-ico" style={{ background: l.preview, border: l.id === 'club' || l.preview.includes('border-box') ? '2px solid transparent' : '1px solid rgba(255,255,255,0.2)' }} />{l.name}
                 </button>
               ))}
             </div>

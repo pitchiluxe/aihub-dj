@@ -1,0 +1,542 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Controller collection (2026-12): twenty pro DJ controller looks.
+
+   Each look is BUILT, not repainted. Four things change per look (designs.ts):
+     parts   — CDJ jog, LED-ring jog, screen deck or turntable; LED or needle
+               meters; classic, chicken-head or LED-ring knobs (DESIGN_PARTS)
+     arrange — rig / inside-out / original order          [data-dj-arrange]
+     body    — chassis / modular / rack / flight case     [data-dj-body]
+     buttons — round / rubber / pill / piano              [data-dj-btn]
+     pads    — rgb / rubber / flat                        [data-dj-pads]
+   …and each has its own finish, set as tokens at the end of this file.
+
+   Rules: static gradients and shadows only — no filters, blend modes or
+   animation (they starve the hidden YouTube players). Waveforms untouched.
+   Colours here are the "Skin original" values; a colour palette still wins
+   (dj-palettes.css overrides the --dj-* tokens).
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* ═══ Defaults every controller look starts from ═══ */
+.aihub-dj[data-dj-body] {
+  --cx-radius: 8px;
+  --cx-hi: rgba(255,255,255,0.12);
+  --cx-tex: none;
+  --cx-lcd-bg: #050608;
+  --cx-lcd-ink: #e8ecf1;
+  --cx-lcd-glow: transparent;
+  --cx-knob-base: #0b0c0e;
+  --cx-knob-cap: #23252a;
+  --cx-knob-ptr: #f4f4f6;
+  --cx-slot: #050506;
+  --cx-cap: linear-gradient(#2c2e34, #0e0f12 45%, #f4f4f6 47% 53%, #0e0f12 55%, #24262c);
+  --cx-lib: #0a0b0d;
+  --cx-cue: #f59e0b;
+  --cx-play: #22c55e;
+  --cx-p1: #ef4444; --cx-p2: #f59e0b; --cx-p3: #22c55e; --cx-p4: #3b82f6;
+  --cx-chassis: #0a0a0b;
+  --cx-rail: linear-gradient(90deg, #8d939b, #d5d9de 45%, #8d939b);
+  --cx-case: #b9bec5;
+}
+
+/* ═══ Shared finish: panels, displays, labels, buttons, knobs, faders, platters ═══ */
+.aihub-dj[data-dj-body] :is(.dj-panel, .dj-top) {
+  background: var(--cx-tex), var(--dj-metal);
+  border: 1px solid var(--dj-edge);
+  border-radius: var(--cx-radius);
+  box-shadow: inset 0 1px var(--cx-hi), 0 4px 12px rgba(0,0,0,0.55);
+  color: var(--dj-text);
+}
+.aihub-dj[data-dj-body] .dj-lcd {
+  background: var(--cx-lcd-bg);
+  border-color: #000;
+  border-radius: max(3px, calc(var(--cx-radius) - 3px));
+  box-shadow: inset 0 2px 7px rgba(0,0,0,0.9), 0 1px rgba(255,255,255,0.08);
+}
+.aihub-dj[data-dj-body] :is(.dj-lcd-big, .dj-lcd-mid) { color: var(--cx-lcd-ink); text-shadow: 0 0 7px var(--cx-lcd-glow); }
+.aihub-dj[data-dj-body] :is(.dj-section-title, .dj-knob-label) { color: var(--dj-label); text-shadow: none; letter-spacing: 1.6px; }
+.aihub-dj[data-dj-body] .dj-deck-letter { color: var(--skin-a); }
+.aihub-dj[data-dj-body] .dj-mirror .dj-deck-letter { color: var(--skin-b); }
+
+.aihub-dj[data-dj-body] .dj-tbtn {
+  background: var(--dj-light); color: var(--dj-light-ink); border-color: var(--dj-light-edge);
+}
+.aihub-dj[data-dj-body] .dj-tbtn.dj-cue { color: var(--cx-cue); }
+.aihub-dj[data-dj-body] .dj-tbtn.dj-play.dj-playing { color: var(--cx-play); }
+.aihub-dj[data-dj-body] :is(.dj-btn, .dj-pad, .dj-stem, .dj-mini) { border-color: var(--dj-light-edge); }
+
+.aihub-dj[data-dj-body] .dj-knob svg .dj-knob-base { fill: var(--cx-knob-base); }
+.aihub-dj[data-dj-body] .dj-knob svg :is(.dj-knob-cap, .dj-knob-skirt) { fill: var(--cx-knob-cap); stroke: #000; }
+.aihub-dj[data-dj-body] .dj-knob svg .dj-knob-ptr { fill: var(--cx-knob-ptr); }
+
+.aihub-dj[data-dj-body] :is(.dj-vfader-slot, .dj-hfader-slot) { background: var(--cx-slot); box-shadow: inset 0 1px 3px rgba(0,0,0,0.85), 0 1px rgba(255,255,255,0.1); }
+.aihub-dj[data-dj-body] :is(.dj-vfader-cap, .dj-hfader-cap) { background: var(--cx-cap); border-color: #000; }
+
+.aihub-dj[data-dj-body] .dj-platter { box-shadow: 0 0 0 3px #000, 0 0 0 5px var(--skin-a), 0 14px 26px rgba(0,0,0,0.75); }
+.aihub-dj[data-dj-body] .dj-tt.dj-mirror .dj-platter { box-shadow: 0 0 0 3px #000, 0 0 0 5px var(--skin-b), 0 14px 26px rgba(0,0,0,0.75); }
+
+.aihub-dj[data-dj-body] :is(.dj-library, .dj-side) { background: var(--cx-lib); }
+.aihub-dj[data-dj-body] .dj-tree { background: var(--cx-lib); }
+
+/* ═══ Arrangement: rig — jog decks with the pads flat underneath, mixer tall between ═══ */
+.aihub-dj[data-dj-layout='classic'][data-dj-arrange='rig'] .dj-row-info { grid-template-columns: 1fr 300px 1fr; }
+.aihub-dj[data-dj-layout='classic'][data-dj-arrange='rig'] .dj-row-info > .dj-info:first-child { grid-column: 1; }
+.aihub-dj[data-dj-layout='classic'][data-dj-arrange='rig'] .dj-row-info > .dj-info:last-child { grid-column: 3; }
+.aihub-dj[data-dj-layout='classic'][data-dj-arrange='rig'] .dj-row-info > .dj-info-gap { display: none; }
+.aihub-dj[data-dj-layout='classic'][data-dj-arrange='rig'] .dj-row-decks { grid-template-columns: 1fr 300px 1fr; grid-template-rows: minmax(0, 1fr) 182px; height: 476px; }
+.aihub-dj[data-dj-layout='classic'][data-dj-arrange='rig'] .dj-row-decks > .dj-tt:not(.dj-mirror) { grid-column: 1; grid-row: 1; }
+.aihub-dj[data-dj-layout='classic'][data-dj-arrange='rig'] .dj-row-decks > .dj-pads:not(.dj-mirror) { grid-column: 1; grid-row: 2; }
+.aihub-dj[data-dj-layout='classic'][data-dj-arrange='rig'] .dj-row-decks > .dj-mixer { grid-column: 2; grid-row: 1 / span 2; }
+.aihub-dj[data-dj-layout='classic'][data-dj-arrange='rig'] .dj-row-decks > .dj-tt.dj-mirror { grid-column: 3; grid-row: 1; }
+.aihub-dj[data-dj-layout='classic'][data-dj-arrange='rig'] .dj-row-decks > .dj-pads.dj-mirror { grid-column: 3; grid-row: 2; }
+.aihub-dj[data-dj-layout='classic'][data-dj-arrange='rig'] .dj-pads { flex-direction: row; gap: 8px; padding: 8px 10px; }
+.aihub-dj[data-dj-layout='classic'][data-dj-arrange='rig'] .dj-pads .dj-stems { flex: 0 0 42%; margin: 0; }
+.aihub-dj[data-dj-layout='classic'][data-dj-arrange='rig'] .dj-pads .dj-pads-body { flex: 1; min-width: 0; }
+.aihub-dj[data-dj-layout='classic'][data-dj-arrange='rig'] .dj-pads.dj-mirror { flex-direction: row-reverse; }
+.aihub-dj[data-dj-layout='classic'][data-dj-arrange='rig'] .dj-library { min-height: 140px; }
+
+/* ═══ Arrangement: inside-out — decks outside, pads either side of the mixer ═══ */
+.aihub-dj[data-dj-layout='classic'][data-dj-arrange='insideout'] {
+  --dj-cols: minmax(250px, 1.08fr) minmax(232px, 1fr) minmax(286px, 300px) minmax(232px, 1fr) minmax(250px, 1.08fr);
+}
+.aihub-dj[data-dj-layout='classic'][data-dj-arrange='insideout'] .dj-row-decks > .dj-tt:not(.dj-mirror) { order: 1; }
+.aihub-dj[data-dj-layout='classic'][data-dj-arrange='insideout'] .dj-row-decks > .dj-pads:not(.dj-mirror) { order: 2; }
+.aihub-dj[data-dj-layout='classic'][data-dj-arrange='insideout'] .dj-row-decks > .dj-mixer { order: 3; }
+.aihub-dj[data-dj-layout='classic'][data-dj-arrange='insideout'] .dj-row-decks > .dj-pads.dj-mirror { order: 4; }
+.aihub-dj[data-dj-layout='classic'][data-dj-arrange='insideout'] .dj-row-decks > .dj-tt.dj-mirror { order: 5; }
+.aihub-dj[data-dj-layout='classic'][data-dj-arrange='insideout'] .dj-row-decks > .dj-bigscreen { order: 6; }
+
+/* ═══ Body: chassis — one seamless controller, sections divided by grooves ═══ */
+.aihub-dj[data-dj-body='chassis'] .dj-row-decks {
+  gap: 0; border-radius: 14px; background: var(--cx-chassis);
+  box-shadow: 0 0 0 4px var(--cx-chassis), 0 0 0 5px rgba(255,255,255,0.09), 0 18px 36px rgba(0,0,0,0.6);
+}
+.aihub-dj[data-dj-body='chassis'] .dj-row-decks > .dj-panel {
+  border: 0; border-radius: 0; border-left: 1px solid rgba(0,0,0,0.6);
+  box-shadow: inset 1px 0 rgba(255,255,255,0.07), inset 0 1px var(--cx-hi);
+}
+.aihub-dj[data-dj-body='chassis'] .dj-row-decks > .dj-tt:not(.dj-mirror) { border-left: 0; border-radius: 12px 0 0 12px; box-shadow: inset 0 -3px 0 var(--skin-a), inset 0 1px var(--cx-hi); }
+.aihub-dj[data-dj-body='chassis'] .dj-row-decks > .dj-tt.dj-mirror { border-radius: 0 12px 12px 0; box-shadow: inset 0 -3px 0 var(--skin-b), inset 1px 0 rgba(255,255,255,0.07), inset 0 1px var(--cx-hi); }
+.aihub-dj[data-dj-body='chassis'] .dj-row-decks > .dj-panel::before,
+.aihub-dj[data-dj-body='chassis'] .dj-row-decks > .dj-panel::after { display: none; }
+
+/* ═══ Body: modular — separate units on the booth, air and feet between them ═══ */
+.aihub-dj[data-dj-body='modular'] :is(.dj-row-decks, .dj-row-info) { gap: 12px; }
+.aihub-dj[data-dj-body='modular'] .dj-panel {
+  border-radius: max(var(--cx-radius), 10px);
+  box-shadow: inset 0 1px var(--cx-hi), 0 3px 0 rgba(0,0,0,0.55), 0 14px 26px rgba(0,0,0,0.6);
+}
+.aihub-dj[data-dj-body='modular'] :is(.dj-clock, .dj-info, .dj-pads, .dj-tt):not(.dj-mirror) { border-top: 2px solid var(--skin-a); }
+.aihub-dj[data-dj-body='modular'] :is(.dj-clock, .dj-info, .dj-pads, .dj-tt).dj-mirror { border-top: 2px solid var(--skin-b); }
+
+/* ═══ Body: rack — 19-inch units with punched rails either side ═══ */
+.aihub-dj[data-dj-body='rack'] .dj-panel {
+  border-radius: 2px;
+  background:
+    radial-gradient(circle, rgba(0,0,0,0.85) 0 2.4px, transparent 2.9px) left 0 top 9px / 11px 34px repeat-y,
+    radial-gradient(circle, rgba(0,0,0,0.85) 0 2.4px, transparent 2.9px) right 0 top 9px / 11px 34px repeat-y,
+    var(--cx-rail) left top / 11px 100% no-repeat,
+    var(--cx-rail) right top / 11px 100% no-repeat,
+    var(--cx-tex), var(--dj-metal);
+  box-shadow: inset 0 1px var(--cx-hi), inset 11px 0 0 -10px rgba(0,0,0,0.6), inset -11px 0 0 -10px rgba(0,0,0,0.6), 0 2px 0 #000, 0 8px 18px rgba(0,0,0,0.6);
+}
+.aihub-dj[data-dj-body='rack'] .dj-panel::before { left: 14px; }
+.aihub-dj[data-dj-body='rack'] .dj-panel::after { right: 14px; }
+.aihub-dj[data-dj-body='rack'] :is(.dj-row-decks, .dj-row-info, .dj-row-clocks) { gap: 4px; }
+
+/* ═══ Body: flight case — the deck row sits in an aluminium case with ball corners ═══ */
+.aihub-dj[data-dj-body='case'] .dj-row-decks {
+  margin: 8px 10px; border-radius: 3px; background: #0c0c0d;
+  box-shadow: 0 0 0 6px var(--cx-case), 0 0 0 7px #2b2d31, 0 0 0 8px rgba(255,255,255,0.3), 0 18px 32px rgba(0,0,0,0.7);
+}
+.aihub-dj[data-dj-body='case'] .dj-row-decks::before {
+  content: ''; position: absolute; inset: -13px; z-index: 4; pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, #ffffff 0 2px, #c9cdd3 3px 6px, #6b7078 8px, transparent 9px) left top / 18px 18px no-repeat,
+    radial-gradient(circle at 50% 50%, #ffffff 0 2px, #c9cdd3 3px 6px, #6b7078 8px, transparent 9px) right top / 18px 18px no-repeat,
+    radial-gradient(circle at 50% 50%, #ffffff 0 2px, #c9cdd3 3px 6px, #6b7078 8px, transparent 9px) left bottom / 18px 18px no-repeat,
+    radial-gradient(circle at 50% 50%, #ffffff 0 2px, #c9cdd3 3px 6px, #6b7078 8px, transparent 9px) right bottom / 18px 18px no-repeat;
+}
+.aihub-dj[data-dj-body='case'] .dj-row-decks > .dj-panel { border-radius: 4px; }
+
+/* ═══ Buttons: round transport with LED rings ═══ */
+.aihub-dj[data-dj-btn='round'] .dj-transport { justify-content: space-between; }
+.aihub-dj[data-dj-btn='round'] .dj-tbtn:is(.dj-cue, .dj-play) {
+  flex: none; width: 54px; height: 54px; border-radius: 50%; font-size: 12px; padding: 0;
+  box-shadow: 0 0 0 3px #000, 0 0 0 5px rgba(255,255,255,0.08), 0 4px 8px rgba(0,0,0,0.7), inset 0 2px 3px rgba(255,255,255,0.25);
+}
+.aihub-dj[data-dj-btn='round'] .dj-tbtn:not(.dj-cue):not(.dj-play):not(.dj-sync) {
+  flex: none; width: 40px; height: 40px; border-radius: 50%; padding: 0;
+  box-shadow: 0 0 0 2px #000, 0 3px 6px rgba(0,0,0,0.6), inset 0 2px 3px rgba(255,255,255,0.2);
+}
+.aihub-dj[data-dj-btn='round'] .dj-tbtn.dj-sync { flex: 0 0 auto; padding: 0 14px; border-radius: 20px; }
+.aihub-dj[data-dj-btn='round'] .dj-tbtn.dj-cue { box-shadow: 0 0 0 3px #000, 0 0 0 5px var(--cx-cue), 0 4px 8px rgba(0,0,0,0.7), inset 0 2px 3px rgba(255,255,255,0.25); }
+.aihub-dj[data-dj-btn='round'] .dj-tbtn.dj-play.dj-playing { box-shadow: 0 0 0 3px #000, 0 0 0 5px var(--cx-play), 0 0 14px var(--cx-play), inset 0 2px 3px rgba(255,255,255,0.3); }
+
+/* ═══ Buttons: rubber blocks with a hard bottom edge ═══ */
+.aihub-dj[data-dj-btn='rubber'] .dj-tbtn {
+  height: 46px; border-radius: 4px;
+  box-shadow: inset 0 -4px 0 rgba(0,0,0,0.35), inset 0 1px rgba(255,255,255,0.25), 0 2px 3px rgba(0,0,0,0.5);
+}
+.aihub-dj[data-dj-btn='rubber'] .dj-tbtn.dj-cue { box-shadow: inset 0 -4px 0 rgba(0,0,0,0.35), inset 0 0 0 2px var(--cx-cue), 0 2px 3px rgba(0,0,0,0.5); }
+.aihub-dj[data-dj-btn='rubber'] .dj-tbtn.dj-play.dj-playing { box-shadow: inset 0 -4px 0 rgba(0,0,0,0.35), inset 0 0 0 2px var(--cx-play), 0 0 10px var(--cx-play); }
+
+/* ═══ Buttons: touch pills ═══ */
+.aihub-dj[data-dj-btn='pill'] .dj-tbtn { height: 38px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14), 0 2px 6px rgba(0,0,0,0.5); }
+.aihub-dj[data-dj-btn='pill'] .dj-tbtn.dj-cue { box-shadow: inset 0 0 0 2px var(--cx-cue), 0 2px 6px rgba(0,0,0,0.5); }
+.aihub-dj[data-dj-btn='pill'] .dj-tbtn.dj-play.dj-playing { box-shadow: inset 0 0 0 2px var(--cx-play), 0 0 12px var(--cx-play); }
+.aihub-dj[data-dj-btn='pill'] :is(.dj-btn, .dj-mini) { border-radius: 999px; }
+
+/* ═══ Buttons: piano-key transport ═══ */
+.aihub-dj[data-dj-btn='piano'] .dj-transport { gap: 2px; padding: 3px; background: rgba(0,0,0,0.55); border-radius: 4px; box-shadow: inset 0 2px 4px #000; }
+.aihub-dj[data-dj-btn='piano'] .dj-tbtn { height: 40px; border-radius: 1px 1px 4px 4px; box-shadow: inset 0 -5px 0 rgba(0,0,0,0.18), inset 0 1px rgba(255,255,255,0.8); }
+
+/* ═══ Pads: RGB — every pad lit by its own colour along the bottom ═══ */
+.aihub-dj[data-dj-pads='rgb'] :is(.dj-stem, .dj-pad) { border-radius: 4px; box-shadow: inset 0 -3px 0 var(--pad), inset 0 0 0 1px rgba(255,255,255,0.06), 0 2px 3px rgba(0,0,0,0.5); }
+.aihub-dj[data-dj-pads='rgb'] .dj-stem-grid > :nth-child(4n+1) { --pad: var(--cx-p1); }
+.aihub-dj[data-dj-pads='rgb'] .dj-stem-grid > :nth-child(4n+2) { --pad: var(--cx-p2); }
+.aihub-dj[data-dj-pads='rgb'] .dj-stem-grid > :nth-child(4n+3) { --pad: var(--cx-p3); }
+.aihub-dj[data-dj-pads='rgb'] .dj-stem-grid > :nth-child(4n+4) { --pad: var(--cx-p4); }
+.aihub-dj[data-dj-pads='rgb'] .dj-pad { --pad: var(--skin-a); }
+.aihub-dj[data-dj-pads='rgb'] .dj-mirror .dj-pad { --pad: var(--skin-b); }
+.aihub-dj[data-dj-pads='rgb'] .dj-stem-grid { gap: 5px; }
+
+/* ═══ Pads: rubber — thick, rounded, pressable ═══ */
+.aihub-dj[data-dj-pads='rubber'] :is(.dj-stem, .dj-pad) { border-radius: 6px; min-height: 30px; box-shadow: inset 0 -3px 0 rgba(0,0,0,0.4), inset 0 1px rgba(255,255,255,0.2), 0 2px 3px rgba(0,0,0,0.45); }
+.aihub-dj[data-dj-pads='rubber'] .dj-stem-grid { gap: 5px; }
+
+/* ═══ Pads: flat — printed keys, hairline edge ═══ */
+.aihub-dj[data-dj-pads='flat'] :is(.dj-stem, .dj-pad) { border-radius: 2px; box-shadow: none; }
+
+/* ═══ Needle meters on dark faces ═══ */
+.aihub-dj[data-dj-body] .dj-needle-face { fill: var(--cx-needle-face, #f3e6c3); stroke: var(--cx-needle-edge, #3a2e12); }
+.aihub-dj[data-dj-body] .dj-needle-scale { stroke: var(--cx-needle-ink, #2a2116); }
+.aihub-dj[data-dj-body] :is(.dj-needle-num, .dj-needle-vu) { fill: var(--cx-needle-ink, #2a2116); }
+.aihub-dj[data-dj-body] .dj-needle-hand { stroke: var(--cx-needle-hand, #111); }
+
+/* ═══ Light looks restyle the whole library, not just the decks ═══ */
+.aihub-dj:is([data-dj-look='white-booth'], [data-dj-look='broadcast'], [data-dj-look='ivory-vintage']) :is(.dj-library, .dj-side, .dj-tree, .dj-browser) { background: var(--cx-lib); color: var(--cx-lib-ink); border-color: var(--cx-lib-edge); }
+.aihub-dj:is([data-dj-look='white-booth'], [data-dj-look='broadcast'], [data-dj-look='ivory-vintage']) :is(.dj-search, .dj-side-head, .dj-tree-title, .dj-count) { color: var(--cx-lib-soft); border-color: var(--cx-lib-edge); }
+.aihub-dj:is([data-dj-look='white-booth'], [data-dj-look='broadcast'], [data-dj-look='ivory-vintage']) .dj-search input { background: var(--cx-lib-input); color: var(--cx-lib-ink); border-color: var(--cx-lib-edge); }
+.aihub-dj:is([data-dj-look='white-booth'], [data-dj-look='broadcast'], [data-dj-look='ivory-vintage']) .dj-table { color: var(--cx-lib-ink); }
+.aihub-dj:is([data-dj-look='white-booth'], [data-dj-look='broadcast'], [data-dj-look='ivory-vintage']) .dj-thead { background: var(--cx-lib-head); border-color: var(--cx-lib-edge); }
+.aihub-dj:is([data-dj-look='white-booth'], [data-dj-look='broadcast'], [data-dj-look='ivory-vintage']) .dj-th { border-color: var(--cx-lib-edge); color: var(--cx-lib-soft); }
+.aihub-dj:is([data-dj-look='white-booth'], [data-dj-look='broadcast'], [data-dj-look='ivory-vintage']) .dj-node-on { background: var(--cx-lib-head) !important; color: var(--cx-lib-ink); box-shadow: inset 3px 0 var(--skin-a); }
+
+/* ═════════════════════════════════════════════════════════════════════════
+   The twenty finishes
+   ═════════════════════════════════════════════════════════════════════════ */
+
+/* ONYX BOOTH — matte black club booth units, ice-blue screens, cyan / amber decks */
+.aihub-dj[data-dj-look='onyx-booth'] {
+  --dj-metal: linear-gradient(180deg, #1c1d21 0%, #121316 55%, #0b0c0e 100%);
+  --dj-edge: #000; --dj-lcd: #04070c; --dj-text: #eef1f5; --dj-label: #c9ced6; --dj-label-soft: #7d848f;
+  --dj-light: linear-gradient(#2a2c31, #141518); --dj-light-ink: #eef1f5; --dj-light-edge: #000;
+  --dj-screw: radial-gradient(circle at 35% 30%, #d7dbe0, #50555d 60%, #121316);
+  --skin-a: #38bdf8; --skin-b: #f59e0b;
+  --cx-radius: 12px;
+  --cx-tex: repeating-linear-gradient(45deg, rgba(255,255,255,0.012) 0 1px, transparent 1px 3px);
+  --cx-lcd-bg: linear-gradient(#071426, #030810); --cx-lcd-ink: #a5d8ff; --cx-lcd-glow: rgba(56,189,248,0.55);
+  --cx-knob-cap: #1d1f23; --cx-lib: #08090b;
+  background: radial-gradient(ellipse at 50% -20%, rgba(56,189,248,0.1), transparent 55%), #050506;
+}
+
+/* WHITE BOOTH — gloss-white booth units, grey trim, red / blue decks, light library */
+.aihub-dj[data-dj-look='white-booth'] {
+  --dj-metal: linear-gradient(180deg, #ffffff 0%, #f1f3f5 55%, #dfe3e8 100%);
+  --dj-edge: #b6bcc5; --dj-lcd: #0f1216; --dj-text: #1d232c; --dj-label: #2c333d; --dj-label-soft: #6b7480;
+  --dj-light: linear-gradient(#ffffff, #dde1e6); --dj-light-ink: #1d232c; --dj-light-edge: #9aa2ad;
+  --dj-screw: radial-gradient(circle at 35% 30%, #ffffff, #a4abb5 65%);
+  --skin-a: #ef4444; --skin-b: #3b82f6;
+  --cx-radius: 12px; --cx-hi: rgba(255,255,255,0.95);
+  --cx-lcd-bg: linear-gradient(#1a1f26, #0b0e12); --cx-lcd-ink: #ffffff; --cx-lcd-glow: rgba(255,255,255,0.35);
+  --cx-knob-base: #c4cad2; --cx-knob-cap: #ffffff; --cx-knob-ptr: #1d232c;
+  --cx-slot: #b9c0c9; --cx-cap: linear-gradient(#ffffff, #d6dbe1 45%, #1d232c 47% 53%, #d6dbe1 55%, #f1f3f5);
+  --cx-needle-face: #ffffff; --cx-needle-edge: #9aa2ad; --cx-needle-ink: #1d232c;
+  --cx-lib: #f6f7f9; --cx-lib-ink: #1d232c; --cx-lib-soft: #5b6573; --cx-lib-edge: #d5d9df; --cx-lib-input: #ffffff; --cx-lib-head: #eceef2;
+  background: radial-gradient(ellipse at 50% -10%, #ffffff, transparent 60%), linear-gradient(#e6e9ed, #c9ced5);
+}
+
+/* RGB PERFORMANCE — one black performance controller, rainbow pads and an underglow strip */
+.aihub-dj[data-dj-look='rgb-performance'] {
+  --dj-metal: linear-gradient(180deg, #17181c 0%, #0f1013 100%);
+  --dj-edge: #000; --dj-lcd: #000; --dj-text: #f1f3f6; --dj-label: #d0d4da; --dj-label-soft: #7a818b;
+  --dj-light: linear-gradient(#26282d, #121316); --dj-light-ink: #f1f3f6; --dj-light-edge: #000;
+  --dj-screw: radial-gradient(circle at 35% 30%, #c9cdd3, #3c4047 60%);
+  --skin-a: #06b6d4; --skin-b: #d946ef;
+  --cx-p1: #ef4444; --cx-p2: #f59e0b; --cx-p3: #22c55e; --cx-p4: #8b5cf6;
+  --cx-lcd-ink: #f1f3f6; --cx-lcd-glow: rgba(6,182,212,0.4);
+  --cx-chassis: #0b0c0e; --cx-lib: #08090a;
+  background: #050506;
+}
+.aihub-dj[data-dj-look='rgb-performance'] .dj-row-decks {
+  background: linear-gradient(90deg, #ef4444, #f59e0b, #22c55e, #06b6d4, #8b5cf6, #d946ef) left bottom / 100% 3px no-repeat, var(--cx-chassis);
+}
+
+/* STEALTH MATTE — rubberised all-black controller, red as the only colour */
+.aihub-dj[data-dj-look='stealth-matte'] {
+  --dj-metal: linear-gradient(180deg, #19191a 0%, #121213 100%);
+  --dj-edge: #000; --dj-lcd: #000; --dj-text: #c8c8ca; --dj-label: #8f8f93; --dj-label-soft: #5d5d61;
+  --dj-light: linear-gradient(#1f1f21, #151516); --dj-light-ink: #d6d6d8; --dj-light-edge: #000;
+  --dj-screw: radial-gradient(circle at 35% 30%, #5d5d61, #1a1a1b 70%);
+  --skin-a: #dc2626; --skin-b: #dc2626;
+  --cx-hi: rgba(255,255,255,0.04);
+  --cx-tex: radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px) 0 0 / 3px 3px;
+  --cx-lcd-ink: #ff5a5a; --cx-lcd-glow: rgba(220,38,38,0.5);
+  --cx-knob-cap: #161617; --cx-knob-ptr: #dc2626; --cx-cue: #dc2626; --cx-play: #dc2626;
+  --cx-needle-face: #0d0d0e; --cx-needle-edge: #000; --cx-needle-ink: #8f8f93; --cx-needle-hand: #dc2626;
+  --cx-chassis: #0e0e0f; --cx-lib: #09090a;
+  background: #050505;
+}
+
+/* TOUCH GLASS — edge-lit dark glass touch controller, cyan / violet */
+.aihub-dj[data-dj-look='touch-glass'] {
+  --dj-metal: linear-gradient(180deg, #0f1e38 0%, #0a1528 60%, #060d1a 100%);
+  --dj-edge: #02060d; --dj-lcd: #020611; --dj-text: #e6f0ff; --dj-label: #a9c1e6; --dj-label-soft: #6782ab;
+  --dj-light: linear-gradient(rgba(255,255,255,0.1), rgba(255,255,255,0.03)), #0d1a31; --dj-light-ink: #e6f0ff; --dj-light-edge: #2b4370;
+  --dj-screw: radial-gradient(circle at 35% 30%, #9fb6dc, #1c2c4a 70%);
+  --skin-a: #22d3ee; --skin-b: #a78bfa;
+  --cx-radius: 14px; --cx-hi: rgba(160,200,255,0.25);
+  --cx-tex: linear-gradient(115deg, transparent 0 28%, rgba(255,255,255,0.06) 28% 33%, transparent 33%);
+  --cx-lcd-bg: linear-gradient(#061226, #020711); --cx-lcd-ink: #bff4ff; --cx-lcd-glow: rgba(34,211,238,0.6);
+  --cx-knob-cap: #13223f; --cx-knob-ptr: #22d3ee;
+  --cx-chassis: #050b16; --cx-lib: #050a14;
+  background: radial-gradient(ellipse at 50% 0%, rgba(34,211,238,0.12), transparent 60%), #02050b;
+}
+
+/* AURORA — northern-lights gradient units, emerald / violet, lit pads */
+.aihub-dj[data-dj-look='aurora-touch'] {
+  --dj-metal: linear-gradient(125deg, #0b1d2a 0%, #0f3a37 45%, #2a1349 100%);
+  --dj-edge: #030a10; --dj-lcd: #02080b; --dj-text: #e9fff7; --dj-label: #b6efdc; --dj-label-soft: #6fae9c;
+  --dj-light: linear-gradient(rgba(255,255,255,0.12), rgba(255,255,255,0.03)), #0d2a2c; --dj-light-ink: #e9fff7; --dj-light-edge: #0a3b36;
+  --dj-screw: radial-gradient(circle at 35% 30%, #c4f5e4, #1d4a43 70%);
+  --skin-a: #34d399; --skin-b: #a78bfa;
+  --cx-radius: 14px; --cx-hi: rgba(180,255,230,0.2);
+  --cx-p1: #34d399; --cx-p2: #22d3ee; --cx-p3: #818cf8; --cx-p4: #e879f9;
+  --cx-lcd-bg: linear-gradient(#04171a, #02090c); --cx-lcd-ink: #9effd8; --cx-lcd-glow: rgba(52,211,153,0.55);
+  --cx-knob-cap: #12302f; --cx-knob-ptr: #9effd8; --cx-lib: #050f12;
+  background: radial-gradient(ellipse at 20% -10%, rgba(52,211,153,0.16), transparent 50%), radial-gradient(ellipse at 85% -10%, rgba(167,139,250,0.16), transparent 50%), #03080b;
+}
+
+/* SCRATCH PRO — battle turntables in a silver flight case, red / white */
+.aihub-dj[data-dj-look='scratch-pro'] {
+  --dj-metal: linear-gradient(180deg, #1b1b1d 0%, #111112 100%);
+  --dj-edge: #000; --dj-lcd: #000; --dj-text: #f2f2f3; --dj-label: #d6d6d9; --dj-label-soft: #85858b;
+  --dj-light: linear-gradient(#2a2a2d, #151517); --dj-light-ink: #f2f2f3; --dj-light-edge: #000;
+  --dj-screw: radial-gradient(circle at 35% 30%, #e5e5e7, #55555b 60%);
+  --skin-a: #ef4444; --skin-b: #f5f5f5;
+  --cx-p1: #ef4444; --cx-p2: #f5f5f5; --cx-p3: #ef4444; --cx-p4: #f5f5f5;
+  --cx-lcd-ink: #ff6b6b; --cx-lcd-glow: rgba(239,68,68,0.5); --cx-knob-ptr: #ef4444; --cx-cue: #ef4444;
+  --cx-case: #c3c8cf; --cx-lib: #09090a;
+  background: linear-gradient(#141416, #0a0a0b);
+}
+
+/* VINYL LOUNGE — oxblood leather units with brass trim, amber needles, piano keys */
+.aihub-dj[data-dj-look='vinyl-lounge'] {
+  --dj-metal: linear-gradient(180deg, #5a1a1a 0%, #461212 55%, #340c0c 100%);
+  --dj-edge: #1a0505; --dj-lcd: #120403; --dj-text: #f6e6c9; --dj-label: #e8cf9c; --dj-label-soft: #b08f5a;
+  --dj-light: linear-gradient(#f6ebd5, #d8c59e); --dj-light-ink: #3a1d0e; --dj-light-edge: #8a6a2b;
+  --dj-screw: radial-gradient(circle at 35% 30%, #fff2c4, #b8913f 60%, #5a3d12);
+  --skin-a: #e6c66e; --skin-b: #f0a35e;
+  --cx-radius: 10px; --cx-hi: rgba(230,198,110,0.35);
+  --cx-tex: radial-gradient(rgba(0,0,0,0.18) 1px, transparent 1.5px) 0 0 / 4px 4px, radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1.5px) 2px 2px / 4px 4px;
+  --cx-lcd-bg: radial-gradient(ellipse at 50% 120%, rgba(251,146,60,0.25), #120403 70%); --cx-lcd-ink: #ffcf7a; --cx-lcd-glow: rgba(251,146,60,0.7);
+  --cx-knob-base: #2a0a0a; --cx-knob-cap: #d9b35f; --cx-knob-ptr: #3a1d0e;
+  --cx-slot: #1a0505; --cx-cap: linear-gradient(#fff2c4, #b8913f 45%, #3a1d0e 47% 53%, #b8913f 55%, #e6c66e);
+  --cx-needle-face: #f8dfa8; --cx-needle-edge: #b8913f;
+  --cx-lib: #160606;
+  background: radial-gradient(ellipse at 50% -20%, rgba(230,198,110,0.14), transparent 55%), #0e0404;
+}
+.aihub-dj[data-dj-look='vinyl-lounge'] .dj-panel { border: 1px solid #1a0505; box-shadow: inset 0 0 0 2px rgba(201,162,74,0.55), inset 0 1px var(--cx-hi), 0 3px 0 rgba(0,0,0,0.55), 0 14px 26px rgba(0,0,0,0.6); }
+
+/* RACK STUDIO — grey anodised rack units on silver rails, green studio displays */
+.aihub-dj[data-dj-look='rack-studio'] {
+  --dj-metal: linear-gradient(180deg, #34383f 0%, #2a2d33 55%, #22252a 100%);
+  --dj-edge: #0d0e10; --dj-lcd: #020a04; --dj-text: #e8ebef; --dj-label: #cfd4da; --dj-label-soft: #8a919b;
+  --dj-light: linear-gradient(#454a52, #2b2f35); --dj-light-ink: #eef0f2; --dj-light-edge: #0d0e10;
+  --dj-screw: radial-gradient(circle at 35% 30%, #ffffff, #8a9099 60%, #2a2d33);
+  --skin-a: #f59e0b; --skin-b: #4ade80;
+  --cx-tex: repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 3px);
+  --cx-lcd-bg: linear-gradient(#03140a, #010703); --cx-lcd-ink: #6ff59a; --cx-lcd-glow: rgba(74,222,128,0.6);
+  --cx-knob-cap: #3a3f47; --cx-knob-ptr: #f59e0b;
+  --cx-needle-face: #0c130e; --cx-needle-edge: #000; --cx-needle-ink: #6ff59a; --cx-needle-hand: #f59e0b;
+  --cx-lib: #15171a;
+  background: repeating-linear-gradient(0deg, #101113 0 3px, #0d0e10 3px 6px);
+}
+
+/* BROADCAST DESK — warm grey radio console in rack bays, green-on-black displays, light library */
+.aihub-dj[data-dj-look='broadcast'] {
+  --dj-metal: linear-gradient(180deg, #e3e0d9 0%, #d6d2c9 55%, #c7c2b7 100%);
+  --dj-edge: #8f8a7f; --dj-lcd: #050805; --dj-text: #2a2822; --dj-label: #34312a; --dj-label-soft: #6f6a5e;
+  --dj-light: linear-gradient(#f4f2ec, #cfcac0); --dj-light-ink: #2a2822; --dj-light-edge: #8f8a7f;
+  --dj-screw: radial-gradient(circle at 35% 30%, #ffffff, #9b968b 65%);
+  --skin-a: #2563eb; --skin-b: #ea580c;
+  --cx-hi: rgba(255,255,255,0.85);
+  --cx-lcd-bg: linear-gradient(#061006, #020502); --cx-lcd-ink: #7dff8a; --cx-lcd-glow: rgba(125,255,138,0.5);
+  --cx-knob-base: #6f6a5e; --cx-knob-cap: #2f2d28; --cx-knob-ptr: #f4f2ec;
+  --cx-slot: #8f8a7f; --cx-cap: linear-gradient(#3a3832, #1b1a17 45%, #f4f2ec 47% 53%, #1b1a17 55%, #3a3832);
+  --cx-needle-face: #fbf5e6; --cx-needle-edge: #8f8a7f;
+  --cx-rail: linear-gradient(90deg, #6f6a5e, #a49f93 45%, #6f6a5e);
+  --cx-lib: #f3f1ec; --cx-lib-ink: #2a2822; --cx-lib-soft: #6f6a5e; --cx-lib-edge: #d3cec4; --cx-lib-input: #ffffff; --cx-lib-head: #e7e3db;
+  background: linear-gradient(#b9b4a9, #9c978c);
+}
+
+/* FESTIVAL MAIN — main-stage units with hazard striping, yellow / orange */
+.aihub-dj[data-dj-look='festival-main'] {
+  --dj-metal: linear-gradient(180deg, #1a1a1a 0%, #111111 100%);
+  --dj-edge: #000; --dj-lcd: #000; --dj-text: #f5f5f5; --dj-label: #e5e5e5; --dj-label-soft: #8a8a8a;
+  --dj-light: linear-gradient(#2b2b2b, #161616); --dj-light-ink: #fafafa; --dj-light-edge: #000;
+  --dj-screw: radial-gradient(circle at 35% 30%, #fde68a, #a16207 60%, #3f2a05);
+  --skin-a: #facc15; --skin-b: #f97316;
+  --cx-p1: #facc15; --cx-p2: #f97316; --cx-p3: #facc15; --cx-p4: #f97316;
+  --cx-lcd-ink: #fde047; --cx-lcd-glow: rgba(250,204,21,0.55); --cx-knob-ptr: #facc15; --cx-cue: #f97316;
+  --cx-lib: #0b0b0b;
+  background: radial-gradient(ellipse at 50% -20%, rgba(250,204,21,0.12), transparent 55%), #070707;
+}
+.aihub-dj[data-dj-look='festival-main'] :is(.dj-tt, .dj-mixer, .dj-pads) {
+  background: repeating-linear-gradient(-45deg, #facc15 0 7px, #111 7px 14px) left top / 100% 5px no-repeat, var(--dj-metal);
+}
+
+/* SYNTHWAVE — purple controller with a neon grid horizon, pink / cyan */
+.aihub-dj[data-dj-look='synthwave'] {
+  --dj-metal: linear-gradient(180deg, #2a0f45 0%, #1c0a32 60%, #120623 100%);
+  --dj-edge: #07020d; --dj-lcd: #0a0214; --dj-text: #ffe6fb; --dj-label: #f5c2ef; --dj-label-soft: #a072b0;
+  --dj-light: linear-gradient(#3a1860, #21093b); --dj-light-ink: #ffe6fb; --dj-light-edge: #07020d;
+  --dj-screw: radial-gradient(circle at 35% 30%, #fbcfe8, #6b2a7a 65%);
+  --skin-a: #f472b6; --skin-b: #22d3ee;
+  --cx-hi: rgba(244,114,182,0.3);
+  --cx-tex: linear-gradient(180deg, transparent 62%, rgba(244,114,182,0.14) 100%), repeating-linear-gradient(90deg, rgba(244,114,182,0.08) 0 1px, transparent 1px 22px);
+  --cx-p1: #f472b6; --cx-p2: #c084fc; --cx-p3: #22d3ee; --cx-p4: #facc15;
+  --cx-lcd-bg: linear-gradient(#1a0430, #08010f); --cx-lcd-ink: #ff9bd8; --cx-lcd-glow: rgba(244,114,182,0.7);
+  --cx-knob-cap: #2d1150; --cx-knob-ptr: #22d3ee;
+  --cx-chassis: #0e0419; --cx-lib: #0c0316;
+  background: linear-gradient(180deg, #12031f 0%, #250838 70%, #3a0c4a 100%);
+}
+
+/* BRUSHED STEEL — stainless turntables in a steel case, cyan / amber */
+.aihub-dj[data-dj-look='brushed-steel'] {
+  --dj-metal: linear-gradient(180deg, #d9dde2 0%, #b8bec5 55%, #a3aab2 100%);
+  --dj-edge: #6b727b; --dj-lcd: #04080c; --dj-text: #1f242b; --dj-label: #232931; --dj-label-soft: #555d68;
+  --dj-light: linear-gradient(#f2f4f6, #c2c7ce); --dj-light-ink: #1f242b; --dj-light-edge: #6b727b;
+  --dj-screw: radial-gradient(circle at 35% 30%, #ffffff, #7d848e 60%);
+  --skin-a: #0ea5e9; --skin-b: #f59e0b;
+  --cx-hi: rgba(255,255,255,0.85);
+  --cx-tex: repeating-linear-gradient(90deg, rgba(255,255,255,0.22) 0 1px, rgba(0,0,0,0.05) 1px 2px, transparent 2px 4px);
+  --cx-lcd-bg: linear-gradient(#0b1520, #03070b); --cx-lcd-ink: #7dd3fc; --cx-lcd-glow: rgba(14,165,233,0.55);
+  --cx-knob-base: #5d646e; --cx-knob-cap: #e8ebee; --cx-knob-ptr: #1f242b;
+  --cx-slot: #6b727b; --cx-cap: linear-gradient(#ffffff, #b8bec5 45%, #1f242b 47% 53%, #b8bec5 55%, #eef0f2);
+  --cx-case: #9aa1a9; --cx-lib: #121417;
+  background: linear-gradient(#2a2d31, #17191c);
+}
+
+/* CARBON RACE — carbon-fibre controller with twin red racing stripes */
+.aihub-dj[data-dj-look='carbon-race'] {
+  --dj-metal: linear-gradient(180deg, #1d1e21 0%, #141517 100%);
+  --dj-edge: #000; --dj-lcd: #000; --dj-text: #f4f4f5; --dj-label: #d4d4d8; --dj-label-soft: #7c7c84;
+  --dj-light: linear-gradient(#2a2b2f, #151618); --dj-light-ink: #f4f4f5; --dj-light-edge: #000;
+  --dj-screw: radial-gradient(circle at 35% 30%, #e4e4e7, #52525b 60%);
+  --skin-a: #ef4444; --skin-b: #fafafa;
+  --cx-tex: repeating-linear-gradient(45deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 4px), repeating-linear-gradient(-45deg, rgba(0,0,0,0.25) 0 2px, transparent 2px 4px);
+  --cx-p1: #ef4444; --cx-p2: #fafafa; --cx-p3: #ef4444; --cx-p4: #fafafa;
+  --cx-lcd-ink: #fafafa; --cx-lcd-glow: rgba(239,68,68,0.45); --cx-knob-ptr: #ef4444; --cx-cue: #ef4444;
+  --cx-needle-face: #101012; --cx-needle-edge: #000; --cx-needle-ink: #e4e4e7; --cx-needle-hand: #ef4444;
+  --cx-chassis: #0c0c0d; --cx-lib: #0a0a0b;
+  background: #060607;
+}
+.aihub-dj[data-dj-look='carbon-race'] .dj-mixer {
+  background: linear-gradient(90deg, transparent calc(50% - 22px), #ef4444 calc(50% - 22px) calc(50% - 12px), transparent calc(50% - 12px) calc(50% + 12px), #ef4444 calc(50% + 12px) calc(50% + 22px), transparent calc(50% + 22px)) center top / 100% 6px no-repeat, var(--cx-tex), var(--dj-metal);
+}
+
+/* MIDNIGHT STUDIO — navy suede controller with gold pinstripes, gold / sky */
+.aihub-dj[data-dj-look='midnight-studio'] {
+  --dj-metal: linear-gradient(180deg, #13213f 0%, #0f1a33 55%, #0b1428 100%);
+  --dj-edge: #050a16; --dj-lcd: #030713; --dj-text: #eef3ff; --dj-label: #d7c48d; --dj-label-soft: #8b8a7a;
+  --dj-light: linear-gradient(#1d2d52, #111c36); --dj-light-ink: #f5ecd2; --dj-light-edge: #050a16;
+  --dj-screw: radial-gradient(circle at 35% 30%, #fff2c4, #a68431 60%);
+  --skin-a: #fbbf24; --skin-b: #60a5fa;
+  --cx-radius: 10px; --cx-hi: rgba(251,191,36,0.22);
+  --cx-tex: radial-gradient(rgba(255,255,255,0.025) 1px, transparent 1px) 0 0 / 3px 3px;
+  --cx-lcd-bg: linear-gradient(#081330, #030713); --cx-lcd-ink: #fde68a; --cx-lcd-glow: rgba(251,191,36,0.5);
+  --cx-knob-cap: #1a2748; --cx-knob-ptr: #fbbf24; --cx-cue: #fbbf24;
+  --cx-chassis: #081024; --cx-lib: #070d1d;
+  background: radial-gradient(ellipse at 50% -20%, rgba(96,165,250,0.12), transparent 55%), #040814;
+}
+.aihub-dj[data-dj-look='midnight-studio'] .dj-panel { box-shadow: inset 0 0 0 1px rgba(251,191,36,0.3), inset 0 1px var(--cx-hi), 0 3px 0 rgba(0,0,0,0.55), 0 14px 26px rgba(0,0,0,0.6); }
+
+/* IVORY VINTAGE — ivory and chrome turntables in a case, VFD greens, light library */
+.aihub-dj[data-dj-look='ivory-vintage'] {
+  --dj-metal: linear-gradient(180deg, #f7f0df 0%, #ede3cb 55%, #ddd0b2 100%);
+  --dj-edge: #9a8e73; --dj-lcd: #04100d; --dj-text: #3a3222; --dj-label: #4a3f2b; --dj-label-soft: #857858;
+  --dj-light: linear-gradient(#ffffff, #d9dde2); --dj-light-ink: #2a2a2a; --dj-light-edge: #8a9099;
+  --dj-screw: radial-gradient(circle at 35% 30%, #ffffff, #9aa0a8 60%);
+  --skin-a: #b91c1c; --skin-b: #1d4ed8;
+  --cx-radius: 10px; --cx-hi: rgba(255,255,255,0.9);
+  --cx-lcd-bg: linear-gradient(#061612, #020806); --cx-lcd-ink: #7ff5e1; --cx-lcd-glow: rgba(45,212,191,0.6);
+  --cx-knob-base: #9aa0a8; --cx-knob-cap: #f4f5f7; --cx-knob-ptr: #3a3222;
+  --cx-slot: #b3a68a; --cx-cap: linear-gradient(#ffffff, #c7ccd3 45%, #3a3222 47% 53%, #c7ccd3 55%, #eef0f3);
+  --cx-needle-face: #fbf3dc; --cx-needle-edge: #9a8e73;
+  --cx-case: #d1d5db;
+  --cx-lib: #faf5ea; --cx-lib-ink: #3a3222; --cx-lib-soft: #7a6d50; --cx-lib-edge: #e1d6bd; --cx-lib-input: #ffffff; --cx-lib-head: #f0e7d3;
+  background: linear-gradient(#5a4a36, #3d3124);
+}
+
+/* COPPER FORGE — blackened-iron units with copper trim, copper / teal */
+.aihub-dj[data-dj-look='copper-forge'] {
+  --dj-metal: linear-gradient(180deg, #23201d 0%, #1a1715 55%, #121010 100%);
+  --dj-edge: #070505; --dj-lcd: #080403; --dj-text: #f6e7dc; --dj-label: #e0a77d; --dj-label-soft: #8f6b52;
+  --dj-light: linear-gradient(#2e2925, #1a1714); --dj-light-ink: #f6e7dc; --dj-light-edge: #070505;
+  --dj-screw: radial-gradient(circle at 35% 30%, #ffd9bf, #b36a3b 55%, #4a2410);
+  --skin-a: #e0915a; --skin-b: #2dd4bf;
+  --cx-radius: 10px; --cx-hi: rgba(224,145,90,0.3);
+  --cx-tex: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.03), transparent 60%), radial-gradient(ellipse at 80% 90%, rgba(0,0,0,0.25), transparent 55%);
+  --cx-lcd-bg: linear-gradient(#170b06, #070302); --cx-lcd-ink: #ffb98a; --cx-lcd-glow: rgba(224,145,90,0.6);
+  --cx-knob-base: #120c09; --cx-knob-cap: #b9683a; --cx-knob-ptr: #fff1e6;
+  --cx-cap: linear-gradient(#f0b48a, #8a4a24 45%, #fff1e6 47% 53%, #8a4a24 55%, #c97a46);
+  --cx-needle-face: #f6dcc4; --cx-needle-edge: #8a4a24;
+  --cx-lib: #0f0c0a;
+  background: radial-gradient(ellipse at 50% -20%, rgba(224,145,90,0.12), transparent 55%), #090706;
+}
+.aihub-dj[data-dj-look='copper-forge'] .dj-panel { box-shadow: inset 0 0 0 1px rgba(224,145,90,0.45), inset 0 1px var(--cx-hi), 0 3px 0 rgba(0,0,0,0.55), 0 14px 26px rgba(0,0,0,0.6); }
+
+/* NEON TOKYO — black gloss controller with neon edge lines, pink / cyan */
+.aihub-dj[data-dj-look='neon-tokyo'] {
+  --dj-metal: linear-gradient(180deg, #121218 0%, #0a0a0f 100%);
+  --dj-edge: #000; --dj-lcd: #000; --dj-text: #f7f7fb; --dj-label: #ffd1e8; --dj-label-soft: #8d7b93;
+  --dj-light: linear-gradient(#1f1f28, #101016); --dj-light-ink: #f7f7fb; --dj-light-edge: #000;
+  --dj-screw: radial-gradient(circle at 35% 30%, #ffd1e8, #5a2a48 65%);
+  --skin-a: #ff2d95; --skin-b: #00e5ff;
+  --cx-hi: rgba(255,45,149,0.25);
+  --cx-p1: #ff2d95; --cx-p2: #00e5ff; --cx-p3: #ff2d95; --cx-p4: #00e5ff;
+  --cx-lcd-ink: #ff8ac5; --cx-lcd-glow: rgba(255,45,149,0.7); --cx-knob-ptr: #00e5ff; --cx-cue: #ff2d95; --cx-play: #00e5ff;
+  --cx-chassis: #050508; --cx-lib: #060609;
+  background: radial-gradient(ellipse at 15% 0%, rgba(255,45,149,0.14), transparent 45%), radial-gradient(ellipse at 85% 0%, rgba(0,229,255,0.14), transparent 45%), #030305;
+}
+.aihub-dj[data-dj-look='neon-tokyo'] .dj-row-decks { box-shadow: 0 0 0 3px #050508, 0 0 0 4px #ff2d95, 0 0 0 5px #050508, 0 0 0 6px #00e5ff, 0 18px 36px rgba(0,0,0,0.6); }
+
+/* SAPPHIRE PRO — deep-blue anodised rack units, sky / pink, lit pads */
+.aihub-dj[data-dj-look='sapphire-pro'] {
+  --dj-metal: linear-gradient(180deg, #1f3c8f 0%, #19317a 55%, #132665 100%);
+  --dj-edge: #070f2a; --dj-lcd: #020617; --dj-text: #eef4ff; --dj-label: #c8dbff; --dj-label-soft: #7f9bd6;
+  --dj-light: linear-gradient(#2a4aa3, #18307a); --dj-light-ink: #eef4ff; --dj-light-edge: #070f2a;
+  --dj-screw: radial-gradient(circle at 35% 30%, #e0ecff, #4b67b0 60%);
+  --skin-a: #38bdf8; --skin-b: #f472b6;
+  --cx-tex: repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 3px);
+  --cx-p1: #38bdf8; --cx-p2: #818cf8; --cx-p3: #f472b6; --cx-p4: #facc15;
+  --cx-lcd-bg: linear-gradient(#061436, #020617); --cx-lcd-ink: #bae6fd; --cx-lcd-glow: rgba(56,189,248,0.6);
+  --cx-knob-cap: #1a2f74; --cx-knob-ptr: #bae6fd;
+  --cx-lib: #060d24;
+  background: radial-gradient(ellipse at 50% -20%, rgba(56,189,248,0.14), transparent 55%), #030820;
+}
+
+/* FLIGHT CASE — black tolex rig in a riveted aluminium case, green / crimson */
+.aihub-dj[data-dj-look='flight-case'] {
+  --dj-metal: linear-gradient(180deg, #1e1e20 0%, #161617 100%);
+  --dj-edge: #000; --dj-lcd: #000; --dj-text: #f1f1f2; --dj-label: #d4d4d7; --dj-label-soft: #7f7f86;
+  --dj-light: linear-gradient(#2b2b2e, #171718); --dj-light-ink: #f1f1f2; --dj-light-edge: #000;
+  --dj-screw: radial-gradient(circle at 35% 30%, #ffffff, #8a9099 60%);
+  --skin-a: #22c55e; --skin-b: #e11d48;
+  --cx-tex: radial-gradient(rgba(0,0,0,0.3) 1px, transparent 1.4px) 0 0 / 3px 3px, radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1.4px) 1.5px 1.5px / 3px 3px;
+  --cx-lcd-ink: #86efac; --cx-lcd-glow: rgba(34,197,94,0.5); --cx-knob-ptr: #22c55e;
+  --cx-case: #c9cdd3;
+  --cx-lib: #0b0b0c;
+  background: linear-gradient(#1a1a1c, #0c0c0d);
+}

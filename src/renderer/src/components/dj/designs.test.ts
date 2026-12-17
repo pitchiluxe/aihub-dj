@@ -6,11 +6,11 @@ import { CLASSIC_PARTS, DESIGN_PARTS, partsFor } from './designs'
 const dir = path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1'))
 const page = fs.readFileSync(path.join(dir, 'DjPage.tsx'), 'utf8')
 const looks = [...page.slice(page.indexOf('export const DJ_LOOKS')).split('\n]')[0].matchAll(/id: '([a-z-]+)'/g)].map(m => m[1])
-const css = fs.readFileSync(path.join(dir, 'dj-designs.css'), 'utf8')
+const css = ['dj-designs.css', 'dj-skins-controller.css'].map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n')
 
 describe('console designs — looks built from different parts', () => {
-  it('offers ten designs, each one a look the picker lists', () => {
-    expect(Object.keys(DESIGN_PARTS)).toHaveLength(10)
+  it('offers thirty designs, each one a look the picker lists', () => {
+    expect(Object.keys(DESIGN_PARTS)).toHaveLength(30)
     for (const id of Object.keys(DESIGN_PARTS)) expect(looks).toContain(id)
   })
 
@@ -25,8 +25,9 @@ describe('console designs — looks built from different parts', () => {
     for (const knob of ['chicken', 'ledring']) expect(parts.some(p => p.knob === knob), knob).toBe(true)
     expect(parts.some(p => p.meter === 'needle')).toBe(true)
     // Builds barely repeat: at most two designs share the same set of parts.
-    const builds = new Set(parts.map(p => `${p.deck}/${p.meter}/${p.knob}`))
-    expect(builds.size).toBeGreaterThanOrEqual(9)
+    const count = new Map<string, number>()
+    for (const p of parts) { const k = `${p.deck}/${p.meter}/${p.knob}`; count.set(k, (count.get(k) ?? 0) + 1) }
+    for (const [build, n] of count) expect(n, build).toBeLessThanOrEqual(2)
   })
 
   it('each design is arranged by the Classic layout only, so a chosen layout still wins', () => {
